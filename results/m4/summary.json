@@ -1,0 +1,88 @@
+{
+  "figure4a_states": [
+    "SIM_LOW",
+    "OSC",
+    "WTA",
+    "OSC",
+    "SIM_HIGH"
+  ],
+  "counts": {
+    "SIM_LOW": 23,
+    "OSC": 36,
+    "WTA": 50,
+    "UNRESOLVED": 1,
+    "SIM_HIGH": 21
+  },
+  "matched_input": {
+    "Adaptation-LC": 1.5107543777190817,
+    "Depression-LC": 0.48661963010521686
+  },
+  "target_period": 300,
+  "biases": [
+    0,
+    0.001,
+    -0.001,
+    0.002,
+    -0.002,
+    0.005,
+    -0.005,
+    0.0075,
+    -0.0075,
+    0.01,
+    -0.01,
+    0.02,
+    -0.02
+  ],
+  "relative_bias_magnitudes": [
+    0,
+    0.0025,
+    0.005,
+    0.0066,
+    0.01,
+    0.0125,
+    0.015,
+    0.02,
+    0.025
+  ],
+  "wta_winners": [
+    1,
+    2
+  ],
+  "orbit_probe_states": [
+    {
+      "model": "Adaptation-LC",
+      "phase": 0.25,
+      "state": "OSC"
+    },
+    {
+      "model": "Adaptation-LC",
+      "phase": 0.75,
+      "state": "OSC"
+    },
+    {
+      "model": "Depression-LC",
+      "phase": 0.25,
+      "state": "ASYM_STEADY"
+    },
+    {
+      "model": "Depression-LC",
+      "phase": 0.75,
+      "state": "ASYM_STEADY"
+    }
+  ],
+  "figure4a_marker_calibration": {
+    "pdf_page": 22,
+    "crop": [
+      150,
+      56,
+      285,
+      211
+    ],
+    "pixels_per_point": 6,
+    "x0": 207.5,
+    "x06": 670,
+    "y0": 429.5,
+    "y600": 177.5
+  },
+  "digitized_max_relative_difference": 0.03365808576343399
+}

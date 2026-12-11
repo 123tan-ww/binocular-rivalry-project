@@ -1,0 +1,156 @@
+{
+  "slice_summary": [
+    {
+      "beta": 0.41,
+      "counts": {
+        "SIM_LOW": 58,
+        "UNRESOLVED": 2,
+        "OSC": 159,
+        "SIM_HIGH": 127
+      },
+      "observed_spans": [
+        {
+          "state": "SIM_LOW",
+          "min_i": 0.0,
+          "max_i": 0.57
+        },
+        {
+          "state": "OSC",
+          "min_i": 0.576,
+          "max_i": 0.734
+        },
+        {
+          "state": "SIM_HIGH",
+          "min_i": 0.74,
+          "max_i": 2.0
+        }
+      ],
+      "peak_i": 0.655,
+      "peak_period": 56.9096911753868,
+      "hopf_reference": [
+        0.5756444839755388,
+        0.7343555160244613,
+        56.84552488014594
+      ],
+      "unresolved_i": [
+        0.575,
+        0.735
+      ]
+    },
+    {
+      "beta": 0.9,
+      "counts": {
+        "SIM_LOW": 28,
+        "OSC": 143,
+        "SIM_HIGH": 48
+      },
+      "observed_spans": [
+        {
+          "state": "SIM_LOW",
+          "min_i": 0.0,
+          "max_i": 0.189
+        },
+        {
+          "state": "OSC",
+          "min_i": 0.19,
+          "max_i": 1.61
+        },
+        {
+          "state": "SIM_HIGH",
+          "min_i": 1.611,
+          "max_i": 2.0
+        }
+      ],
+      "peak_i": 0.9,
+      "peak_period": 332.8524985075935,
+      "hopf_reference": [
+        0.18919491598280275,
+        1.6108050840171972,
+        84.6370046089638
+      ],
+      "unresolved_i": []
+    },
+    {
+      "beta": 1.1,
+      "counts": {
+        "SIM_LOW": 21,
+        "OSC": 122,
+        "UNRESOLVED": 14,
+        "WTA": 77,
+        "SIM_HIGH": 21
+      },
+      "observed_spans": [
+        {
+          "state": "SIM_LOW",
+          "min_i": 0.0,
+          "max_i": 0.146
+        },
+        {
+          "state": "OSC",
+          "min_i": 0.147,
+          "max_i": 0.684
+        },
+        {
+          "state": "WTA",
+          "min_i": 0.692,
+          "max_i": 1.308
+        },
+        {
+          "state": "OSC",
+          "min_i": 1.316,
+          "max_i": 1.853
+        },
+        {
+          "state": "SIM_HIGH",
+          "min_i": 1.854,
+          "max_i": 2.0
+        }
+      ],
+      "peak_i": 1.316,
+      "peak_period": 1583.0382060444344,
+      "hopf_reference": [
+        0.14643149821093748,
+        1.8535685017890624,
+        93.75895030397835
+      ],
+      "unresolved_i": [
+        0.685,
+        0.686,
+        0.687,
+        0.688,
+        0.689,
+        0.69,
+        0.691,
+        1.309,
+        1.31,
+        1.311,
+        1.312,
+        1.313,
+        1.314,
+        1.315
+      ]
+    }
+  ],
+  "sweep_points": 820,
+  "topology_pass": true,
+  "figure_anchors_passed": 14,
+  "figure_anchors_total": 14,
+  "boundary_probe_count": 32,
+  "weak_side_increments": [
+    0.025014997258949734,
+    0.015440589163972618,
+    0.008390709039304056,
+    0.02501499725940448,
+    0.01544058916533686,
+    0.00839070904203254
+  ],
+  "weak_period_numerical_error": 4.9290065362583846e-09,
+  "precision_labels_changed": [],
+  "mirror_label_mismatches": [],
+  "max_relative_period_change": 3.140220842843794e-09,
+  "max_mirror_period_change": 1.2451379276339431e-09,
+  "max_activity_extrema_change": 3.933748306206297e-06,
+  "precision_interior_pass": true,
+  "weak_nonmonotonic_pass": true,
+  "pass": true
+}

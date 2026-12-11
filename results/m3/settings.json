@@ -1,0 +1,48 @@
+{
+  "model": "Shpiro 2009 DIRI-SFA",
+  "drive": 0.6,
+  "beta": 1,
+  "theta": 0,
+  "k": 0.1,
+  "tau_a": 200,
+  "tau_n": 10,
+  "seconds_per_unit": 0.01,
+  "burn_seconds": 20,
+  "dt": 0.1,
+  "sigmas": [
+    0.06,
+    0.12
+  ],
+  "seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106
+  ],
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5
+  ],
+  "threshold": 0.02,
+  "noise_update": "stationary exact OU",
+  "rate_update": "forward Euler",
+  "minimum_episodes": 150,
+  "chosen_baselines": [
+    {
+      "g": 0.1,
+      "state": "WTA"
+    },
+    {
+      "g": 0.3,
+      "state": "WTA"
+    },
+    {
+      "g": 0.5,
+      "state": "OSC"
+    }
+  ]
+}

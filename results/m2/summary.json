@@ -1,0 +1,38 @@
+{
+  "coarse_points": 1435,
+  "midpoint_points": 85,
+  "states": {
+    "SIM_LOW": 229,
+    "SIM_MID": 2,
+    "SIM_HIGH": 457,
+    "OSC": 724,
+    "WTA": 104,
+    "UNRESOLVED": 4
+  },
+  "matching_m1_points": 82,
+  "m1_points": 82,
+  "ablation_states": [
+    "OSC",
+    "WTA",
+    "SIM_HIGH",
+    "OSC",
+    "SIM_HIGH",
+    "SIM_HIGH"
+  ],
+  "pre_switch_patterns": [
+    "dominant_drop",
+    "dominant_drop",
+    "suppressed_rise",
+    "suppressed_rise"
+  ],
+  "measurement_window": [
+    -0.25,
+    -0.05
+  ],
+  "m1_config": {
+    "g": 0.5,
+    "k": 0.1,
+    "theta": 0.2,
+    "tau_a": 100
+  }
+}
