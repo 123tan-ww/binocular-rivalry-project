@@ -11,7 +11,8 @@
 | 你想做什么 | 建议从哪里开始 |
 | --- | --- |
 | 看懂两组神经元如何轮流占优 | [项目介绍](docs/项目介绍.md)里有一轮交替的活动与适应曲线 |
-| 看某个实验怎样做、哪一行代码可以改 | 从下面的实验表进入对应章节，每章末尾都有“复核与修改” |
+| 了解代码怎样生成图表 | [项目框架](#项目框架)用 M1 的五组轨迹图说明各目录怎样配合 |
+| 查看某个实验的做法、修改参数 | 从[实验表](#按研究问题找实验)进入对应章节，每章末尾都有“复核与修改” |
 | 核对报告中的数字 | [查数示例](docs/代码使用与复现指南.md#从报告中的一个数字查回原始结果) · [结果索引](results/README.md) |
 | 查方程、参数来源或原论文图号 | [模型原理与数学公式](docs/模型原理与数学公式.md) · [文献综述](docs/文献综述.md) |
 
@@ -25,6 +26,34 @@
 | 切换速度相同的两个模型怎样响应输入失衡？ | [M4 模型比较](docs/实验设计与结果/M4_两种竞争模型的比较.md) | [匹配周期和偏置对照](experiments/m4_model_comparison.py) |
 | 双侧刺激一起增强时，切换会变快吗？ | [M5 Levelt 第四命题](docs/实验设计与结果/M5_刺激强度与Levelt法则.md) | [计算切换率](experiments/m5_levelt_laws.py) |
 | 模型能否解释人的主导时长？ | [拓展 人体实验对照](docs/实验设计与结果/拓展_模型与人体实验的比较.md) | [单侧减弱](experiments/unilateral_contrast.py) · [撤去](experiments/stimulus_withdrawal.py) · [恢复速度](experiments/input_recovery.py) · [独占判据](experiments/dominance_criterion.py) |
+
+## 项目框架
+
+改实验条件，先看 `experiments/` 里的对应脚本。改两种模型的方程，找 `rivalry/models/`。如果只想调整图的文字、配色或布局，直接看 `plotting/`。
+
+```text
+仓库根目录
+├── docs/             项目介绍、文献、公式、各项实验和期末报告
+├── configs/          M1 的模型参数、初始状态、输入条件和求解设置
+├── data/             从已发表的人体实验图中读取的坐标
+├── experiments/      设定各组实验条件，调用模型，汇总结果
+├── rivalry/          各实验共用的计算方法
+│   ├── models/       神经适应模型和突触抑郁模型
+│   ├── integration.py  计算神经活动随时间的变化
+│   ├── noise.py        生成随时间波动的随机输入
+│   ├── dominance.py    找到切换时刻，计算主导时长和周期
+│   └── dynamics.py     判断持续交替、单侧占优等状态
+├── plotting/         各实验的绘图程序和公共样式
+└── results/          按实验保存结果，每项下有 data/ 表格、figures/ 图片和 JSON 记录
+```
+
+**以 M1 的[五组轨迹图](results/m1_model_reproduction/figures/five_trajectories.png)为例，图中的曲线从哪里来？**
+
+1. [M1 实验程序](experiments/m1_model_reproduction.py)从 [m1.json](configs/m1.json) 的 `examples` 读取五个输入强度，依次给 A、B 两侧施加等强刺激。
+2. [仿真程序](experiments/simulation.py)调用[神经适应模型](rivalry/models/adaptation.py)，计算两侧的活动和适应程度，判断每组输入产生的状态。
+3. M1 把每个采样时刻的数值存入[轨迹表](results/m1_model_reproduction/data/example_trajectories.csv)，把各条件的状态和周期存入[汇总表](results/m1_model_reproduction/data/examples.csv)。[绘图程序](plotting/m1.py)读取这两张表，画出五组曲线。
+
+其他实验会用到哪些已有结果、改完后需要重跑哪些步骤，见[复现指南中的依赖表](docs/代码使用与复现指南.md#修改上游数据后怎样重算)。
 
 ## 运行 M1
 
