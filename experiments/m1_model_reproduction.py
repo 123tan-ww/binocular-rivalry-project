@@ -20,6 +20,11 @@ from .simulation import STATE_COLUMNS, evaluate, make_job, run_point
 
 
 SWAP = [1, 0, 3, 2]
+EXPECTED_STATES = {
+    0.41: ["SIM_LOW", "OSC", "SIM_HIGH"],
+    0.9: ["SIM_LOW", "OSC", "SIM_HIGH"],
+    1.1: ["SIM_LOW", "OSC", "WTA", "OSC", "SIM_HIGH"],
+}
 
 
 def run_smoke(config, output):
@@ -95,7 +100,11 @@ def write_example_trajectories(output, traces):
 
 
 def sample_grid(bounds):
+    if len(bounds) != 3 or not all(type(value) is int for value in bounds):
+        raise ValueError("扫描范围需依次填写起点、终点和步距，均以千分之一为单位填整数。")
     first, last, increment = bounds
+    if first > last or increment <= 0:
+        raise ValueError("扫描起点不能超过终点，步距必须为正。")
     return range(first, last + 1, increment)
 
 
@@ -103,7 +112,7 @@ def boundary_jobs(config, base):
     jobs = []
     for beta in config["slice_beta"]:
         points = sorted((r for r in base if r["beta"] == beta), key=lambda r: r["i1"])
-        if beta == 0.41:  # 弱互抑区已用 0.001 步距扫描。
+        if beta == 0.41:  # 弱互抑区另按 weak_milli 扫描。
             continue
         indices = set()
         for left, right in zip(points[:-1], points[1:]):
@@ -170,9 +179,14 @@ def compare_markers(executor, config, output):
 
 def verify_precision(executor, config, output, sweep):
     pairs = [(float(beta), drive) for beta, drives in config["verify_i"].items() for drive in drives]
+    # 改变步距后，部分核验点可能不在网格上。单独补算常规精度值，保持扫描表不变。
+    lookup = {(r["beta"], r["i1"]): r for r in sweep}
+    missing = [make_job(config, "precision_base", beta, drive)
+               for beta, drive in pairs if (beta, drive) not in lookup]
+    extra = evaluate(executor, missing, "Off-grid precision baselines") if missing else []
+    lookup.update({(r["beta"], r["i1"]): r for r in extra})
     tight_jobs = [make_job(config, "tight", beta, drive, tight=True) for beta, drive in pairs]
     tight_rows = evaluate(executor, tight_jobs, "Tighter tolerances")
-    lookup = {(r["beta"], r["i1"]): r for r in sweep}
     mirrors = []
     for job in tight_jobs:
         mirror = 2 * job.params.theta + job.params.beta + job.params.g - job.drive
@@ -194,7 +208,7 @@ def verify_precision(executor, config, output, sweep):
                          extrema_error=max(abs(t[k] - base[k]) for k in ("u1_min", "u1_max", "u2_min", "u2_max")))
         checks.append(check)
     write_csv(output / "data" / "precision_checks.csv", checks)
-    write_csv(output / "data" / "precision_runs.csv", tight_rows + mirror_rows)
+    write_csv(output / "data" / "precision_runs.csv", tight_rows + mirror_rows + extra)
     return checks
 
 
@@ -221,8 +235,6 @@ def run_sweep(config, output, workers):
 
 
 def summarize_validation(sweep, probes, markers, precision, config):
-    labels = {0.41: ["SIM_LOW", "OSC", "SIM_HIGH"], 0.9: ["SIM_LOW", "OSC", "SIM_HIGH"],
-              1.1: ["SIM_LOW", "OSC", "WTA", "OSC", "SIM_HIGH"]}
     validation = {"slice_summary": [], "sweep_points": len(sweep)}
     topology_pass = True
     for beta, sliced in groupby(sweep, key=lambda row: row["beta"]):
@@ -233,7 +245,7 @@ def summarize_validation(sweep, probes, markers, precision, config):
         for state, run in groupby(resolved, key=lambda row: row["state"]):
             points = list(run)
             spans.append({"state": state, "min_i": points[0]["i1"], "max_i": points[-1]["i1"]})
-        topology_pass &= [span["state"] for span in spans] == labels[beta]
+        topology_pass &= [span["state"] for span in spans] == EXPECTED_STATES[beta]
         oscillations = [r for r in rows if r["state"] == "OSC"]
         if oscillations:
             peak = max(oscillations, key=lambda r: r["period"])
@@ -298,6 +310,14 @@ def main():
         parser.error("--workers must be positive")
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    if args.stage == "all":
+        for key in ("coarse_milli", "weak_milli"):
+            try:
+                sample_grid(config[key])
+            except (TypeError, ValueError) as error:
+                parser.error(f"{key} {error}")
+        if sorted(config["slice_beta"]) != sorted(EXPECTED_STATES):
+            parser.error("图 5B 的验收需要 slice_beta 包含 0.41、0.90、1.10 三档互抑强度。")
     data_dir = args.out / "data"
     figures_dir = args.out / "figures"
     data_dir.mkdir(parents=True, exist_ok=True)

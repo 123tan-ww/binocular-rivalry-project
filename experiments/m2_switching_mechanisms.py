@@ -96,7 +96,6 @@ def main():
             for beta in range(350, 1201, 25) for drive in range(0, 2001, 50)]
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
         coarse = evaluate(executor, jobs, "M2 coarse map")
-        write_csv(data_dir / "coarse_grid.csv", coarse)
         refined = evaluate(executor, refine_jobs(config, coarse), "M2 boundary midpoints")
     full = sorted(coarse + refined, key=lambda row: (row["beta"], row["i1"]))
     write_csv(data_dir / "state_grid.csv", full)

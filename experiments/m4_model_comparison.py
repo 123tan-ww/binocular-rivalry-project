@@ -1,5 +1,6 @@
 """M4：复现突触抑郁模型，再匹配两模型的自然周期，检验输入失衡的效应。"""
 
+import json
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from itertools import groupby
@@ -183,15 +184,24 @@ def adaptation_curve():
 
 
 def redraw_figures(data_dir, figures_dir):
+    # 重画时使用这批数据实际匹配的周期，并用两份偏置表的零偏置行核对。
+    summary = json.loads((data_dir.parent / "summary.json").read_text(encoding="utf-8"))
+    target = summary["target_period"]
+    absolute = read_csv(data_dir / "matched_period_bias.csv")
+    relative = read_csv(data_dir / "matched_period_relative_bias.csv")
+    for rows in (absolute, relative):
+        baseline = [r for r in rows if float(r["bias"]) == 0]
+        if len(baseline) != 2 or not all(r["state"] == "OSC" and abs(float(r["period"]) - target) < .01
+                                         for r in baseline):
+            raise ValueError("零偏置下的两个模型周期与 summary.json 不符，请核对是否为同一批结果。")
+
     depression_curve = read_csv(data_dir / "depression_sweep.csv")
     markers = read_csv(data_dir / "figure4a_comparison.csv")
     comparison_plot(adaptation_curve(), depression_curve, markers, figures_dir)
-    absolute = read_csv(data_dir / "matched_period_bias.csv")
-    relative = read_csv(data_dir / "matched_period_relative_bias.csv")
-    bias_plot(absolute, figures_dir, TARGET_PERIOD, relative=False)
-    bias_plot(relative, figures_dir, TARGET_PERIOD, relative=True)
+    bias_plot(absolute, figures_dir, target, relative=False)
+    bias_plot(relative, figures_dir, target, relative=True)
     extra_periods = read_csv(data_dir / "relative_period_sensitivity.csv")
-    reference = [dict(row, target_period=TARGET_PERIOD) for row in relative]
+    reference = [dict(row, target_period=target) for row in relative]
     plot_relative_states(extra_periods + reference, figures_dir)
 
 

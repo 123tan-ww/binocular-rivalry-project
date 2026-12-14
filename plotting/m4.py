@@ -14,16 +14,16 @@ def plot_relative_states(rows, output):
     labels = {"OSC": "交替", "ASYM_STEADY": "单侧持续占优", "UNRESOLVED": "未定"}
     colors = ["#b7ded6", "#eac6ae", "#d8dce5"]
     index = {label: i for i, label in enumerate(labels)}
-    targets = sorted({int(r["target_period"]) for r in rows})
+    targets = sorted({float(r["target_period"]) for r in rows})
     plotted = [(target, name) for target in targets for name in MODEL_NAMES]
-    positive = {(int(r["target_period"]), r["model"], float(r["relative_bias"])): r["state"]
+    positive = {(float(r["target_period"]), r["model"], float(r["relative_bias"])): r["state"]
                 for r in rows if float(r["relative_bias"]) >= 0}
     biases = sorted({bias for _, _, bias in positive})
     grid = [[index[positive[target, name, bias]] for bias in biases] for target, name in plotted]
     fig, ax = plt.subplots(figsize=(10, 4.2), layout="constrained")
     ax.imshow(grid, cmap=ListedColormap(colors), vmin=-.5, vmax=2.5, aspect="auto", interpolation="nearest")
     ax.set_xticks(range(len(biases)), [f"{r:.2%}" for r in biases])
-    ax.set_yticks(range(len(plotted)), [f"T = {target}   {MODEL_NAMES[name]}" for target, name in plotted])
+    ax.set_yticks(range(len(plotted)), [f"T = {target:g}   {MODEL_NAMES[name]}" for target, name in plotted])
     ax.set(xlabel="单侧输入增减比例", title="不同基线周期下，增加输入偏置后的状态")
     ax.set_xticks(np.arange(-.5, len(biases)), minor=True)
     ax.grid(which="minor", axis="x", color="white", lw=1.2)

@@ -12,8 +12,10 @@ BASELINE_LABELS = {"WTA": "单侧占优", "OSC": "规则交替"}
 
 
 def plot_examples(traces, baselines, noise_levels, output):
-    fig, axes = plt.subplots(len(baselines), 1 + len(noise_levels), figsize=(11.5, 6.9),
-                             sharex=True, sharey=True, layout="constrained")
+    columns = 1 + len(noise_levels)
+    width = max(11.5, 3.8 * columns)
+    fig, axes = plt.subplots(len(baselines), columns, figsize=(width, 6.9),
+                             sharex=True, sharey=True, squeeze=False, layout="constrained")
     for i, row in enumerate(baselines):
         g = row["g"]
         for j, sigma in enumerate((0, *noise_levels)):
@@ -40,9 +42,12 @@ def plot_distributions(episodes, baselines, noise_levels, output):
         if row["detector"] == "confirmed":
             durations[float(row["g"]), float(row["sigma"])].append(float(row["duration_seconds"]))
     fig, axes = plt.subplots(1, len(baselines), figsize=(11, 3.9), sharey=True, layout="constrained")
+    axes = np.atleast_1d(axes)
+    colors = (BLUE, ORANGE) if len(noise_levels) <= 2 else plt.cm.viridis(np.linspace(.1, .9, len(noise_levels)))
     for ax, baseline in zip(axes, baselines):
         g = baseline["g"]
-        for sigma, color in zip(noise_levels, (BLUE, ORANGE)):
+        for index, sigma in enumerate(noise_levels):
+            color = colors[index]
             values = np.sort(durations[g, sigma])
             label = f"σ = {sigma:g}，{len(values)} 段"
             if len(values):

@@ -1,5 +1,6 @@
 """M3：给适应模型持续叠加随机输入，测量每次主导时长和相对波动。"""
 
+import json
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from itertools import groupby
@@ -59,17 +60,16 @@ def logistic(x):
     return odds / (1 + odds)
 
 
-def integrate_path(g, step, noise):
+def integrate_path(params, step, noise, drive, initial):
     """用前向欧拉法同时更新两侧活动与适应，噪声在每个时间步进入净输入。"""
-    params = model_params(g)
-    u1, u2, a1, a2 = INITIAL
+    u1, u2, a1, a2 = initial
     activity = np.empty((len(noise), 2))
     activity[0] = (u1, u2)
     adapt_step = step / params.tau_a
     gain = 1 / params.k
     for i, (n1, n2) in enumerate(noise[:-1], start=1):
-        f1 = logistic(gain * (DRIVE - params.beta * u2 - g * a1 + n1 - params.theta))
-        f2 = logistic(gain * (DRIVE - params.beta * u1 - g * a2 + n2 - params.theta))
+        f1 = logistic(gain * (drive - params.beta * u2 - params.g * a1 + n1 - params.theta))
+        f2 = logistic(gain * (drive - params.beta * u1 - params.g * a2 + n2 - params.theta))
         a1 += adapt_step * (u1-a1)
         a2 += adapt_step * (u2-a2)
         u1 += step * (f1-u1)
@@ -114,14 +114,10 @@ def trial(job):
     g, sigma, seed, seconds = job
     count = int(round((seconds+BURN_SECONDS)/(UNIT_SECONDS*COARSE_STEP))) + 1
     noise = ou_noise(seed, sigma, COARSE_STEP, count, tau=TAU_NOISE)
-    activity = integrate_path(g, COARSE_STEP, noise)
-    time, result = analyze(activity, COARSE_STEP, seconds)
+    activity = integrate_path(model_params(g), COARSE_STEP, noise, DRIVE, INITIAL)
+    _, result = analyze(activity, COARSE_STEP, seconds)
     assert np.min(activity) >= 0 and np.max(activity) <= 1
-    example = None
-    if seed == SEEDS[0]:
-        indices = np.flatnonzero((time >= 0) & (time <= EXAMPLE_SECONDS))[::10]
-        example = np.column_stack((time[indices], activity[indices]))
-    return job, result, example
+    return job, result
 
 
 def collect_trials(executor, baselines):
@@ -143,7 +139,7 @@ def save_statistics(samples, baselines, output):
         runs = list(group)
         for method in ("zero", "confirmed"):
             result_set = []
-            for (_, _, seed, seconds), result, _ in runs:
+            for (_, _, seed, seconds), result in runs:
                 r = result[method]
                 base = dict(g=g, sigma=sigma, seed=seed, detector=method, baseline=baseline_states[g])
                 row = dict(**base, seconds=seconds, switches=r["events"], n=len(r["durations"]),
@@ -170,6 +166,11 @@ def save_statistics(samples, baselines, output):
     return pooled, episodes
 
 
+def precision_jobs(baselines):
+    """在本轮最大噪声下，用前三个种子检查步长误差。"""
+    return [(r["g"], max(NOISE_LEVELS), seed) for r in baselines for seed in SEEDS[:3]]
+
+
 def precision_case(job):
     g, sigma, seed = job
     seconds = 300
@@ -179,51 +180,79 @@ def precision_case(job):
     check = dict(g=g, sigma=sigma, seed=seed, seconds=seconds, noise_path="shared OU path")
     # 从同一条噪声路径隔点取样，避免把随机输入差异误当成步长效应。
     for label, step, path in (("coarse", COARSE_STEP, noise[::2]), ("fine", fine_step, noise)):
-        _, summary = analyze(integrate_path(g, step, path), step, seconds)
+        activity = integrate_path(model_params(g), step, path, DRIVE, INITIAL)
+        _, summary = analyze(activity, step, seconds)
         confirmed = summary["confirmed"]
         check.update({label+"_switches": confirmed["events"], label+"_mean": confirmed["mean"],
                       label+"_cv": confirmed["cv"]})
     return check
 
 
-def draw_figures(samples, baselines, episodes, output):
-    traces = {(job[0], job[1]): data for job, _, data in samples if data is not None}
-    times = np.linspace(0, EXAMPLE_SECONDS, 1600)
-    for row in baselines:
-        g = row["g"]
-        duration = (EXAMPLE_SECONDS + BURN_SECONDS) / UNIT_SECONDS
-        trace = adaptation.simulate(model_params(g), (DRIVE, DRIVE), INITIAL, duration)
-        activity = trace.dense((times + BURN_SECONDS) / UNIT_SECONDS)[:2].T
-        traces[g, 0] = np.column_stack((times, activity))
-    plot_examples(traces, baselines, NOISE_LEVELS, output)
-    plot_distributions(episodes, baselines, NOISE_LEVELS, output)
+def saved_settings(data_dir):
+    path = data_dir.parent / "settings.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    required = {"drive", "initial", "beta", "theta", "k", "tau_a", "tau_n", "dt",
+                "seconds_per_unit", "burn_seconds", "sigmas", "seeds", "chosen_baselines"}
+    missing = required.difference(config)
+    if missing:
+        raise ValueError(f"{path} 缺少重绘参数 {sorted(missing)}")
+    expected = {(row["g"], row["state"], sigma, seed) for row in config["chosen_baselines"]
+                for sigma in config["sigmas"] for seed in config["seeds"]}
+    actual = {(float(row["g"]), row["baseline"], float(row["sigma"]), int(row["seed"]))
+              for row in read_csv(data_dir / "per_seed.csv") if row["detector"] == "confirmed"}
+    if not expected or expected != actual:
+        raise ValueError("M3 的 settings.json 与 per_seed.csv 中的实验条件不一致，请检查数据来源。")
+    return config
 
 
 def redraw_figures(data_dir, figures_dir):
-    """用原始主导段画分布。示例轨迹未存入 CSV，仅用原种子重建图中展示的时间段。"""
+    """用已保存的主导段画分布，按该次实验的配置重建示例轨迹。"""
+    config = saved_settings(data_dir)
     episodes = read_csv(data_dir / "dominance_episodes.csv")
-    states = {float(row["g"]): row["baseline"] for row in read_csv(data_dir / "summary_statistics.csv")}
-    baselines = [dict(g=g, state=state) for g, state in states.items()]
-    samples = [trial((g, sigma, SEEDS[0], EXAMPLE_SECONDS)) for g in states for sigma in NOISE_LEVELS]
-    draw_figures(samples, baselines, episodes, figures_dir)
+    baselines, levels = config["chosen_baselines"], config["sigmas"]
+    unit, step, burn = config["seconds_per_unit"], config["dt"], config["burn_seconds"]
+    drive, initial = config["drive"], config["initial"]
+    seconds = config.get("example_seconds", 35)  # 早期结果只展示前 35 秒，未单独记录图长。
+    times = np.linspace(0, seconds, 1600)
+    count = round((seconds + burn) / (unit * step)) + 1
+    noisy_times = np.arange(count) * step * unit - burn
+    indices = np.flatnonzero((noisy_times >= 0) & (noisy_times <= seconds))[::10]
+    traces = {}
+    for row in baselines:
+        g = row["g"]
+        params = adaptation.Parameters(g=g, **{k: config[k] for k in ("beta", "theta", "k", "tau_a")})
+        trace = adaptation.simulate(params, (drive, drive), initial, (seconds + burn) / unit)
+        activity = trace.dense((times + burn) / unit)[:2].T
+        traces[g, 0] = np.column_stack((times, activity))
+        for sigma in levels:
+            noise = ou_noise(config["seeds"][0], sigma, step, count, tau=config["tau_n"])
+            activity = integrate_path(params, step, noise, drive, initial)
+            traces[g, sigma] = np.column_stack((noisy_times[indices], activity[indices]))
+    plot_examples(traces, baselines, levels, figures_dir)
+    plot_distributions(episodes, baselines, levels, figures_dir)
 
 
 def main():
     args = options("m3", parallel=True)
+    if not NOISE_LEVELS or min(NOISE_LEVELS) <= 0 or len(set(NOISE_LEVELS)) != len(NOISE_LEVELS):
+        raise ValueError("NOISE_LEVELS 请填写互不重复的正数。无噪声对照会自动生成。")
+    if not SEEDS or len(set(SEEDS)) != len(SEEDS):
+        raise ValueError("SEEDS 至少需要一个随机种子，且不能重复。")
     data_dir = args.out / "data"
     baselines = choose_baselines(data_dir)
     print("M3 zero-noise states:", [(r["g"], r["state"]) for r in baselines], flush=True)
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
         samples = collect_trials(executor, baselines)
-        checks = list(executor.map(precision_case, [(r["g"], .12, seed) for r in baselines for seed in SEEDS[:3]]))
+        checks = list(executor.map(precision_case, precision_jobs(baselines)))
     write_csv(data_dir / "step_size_comparison.csv", checks)
-    pooled, episodes = save_statistics(samples, baselines, data_dir)
-    draw_figures(samples, baselines, episodes, args.out / "figures")
+    pooled, _ = save_statistics(samples, baselines, data_dir)
     write_json(args.out / "settings.json", dict(model="Shpiro 2009 DIRI-SFA", drive=DRIVE, **SFA_PARAMETERS,
                tau_n=TAU_NOISE, seconds_per_unit=UNIT_SECONDS, burn_seconds=BURN_SECONDS,
                dt=COARSE_STEP, sigmas=NOISE_LEVELS, seeds=SEEDS, initial=INITIAL, threshold=THRESHOLD,
+               example_seconds=EXAMPLE_SECONDS,
                noise_update="stationary exact OU", rate_update="forward Euler", minimum_episodes=TARGET_EPISODES,
                chosen_baselines=[dict(g=r["g"], state=r["state"]) for r in baselines]))
+    redraw_figures(data_dir, args.out / "figures")
     print(f"M3 completed: {len(samples)} stochastic trials, {len(pooled)} summaries.", flush=True)
 
 

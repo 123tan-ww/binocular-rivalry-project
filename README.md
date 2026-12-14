@@ -4,6 +4,10 @@
 
 左眼持续看竖条纹，右眼持续看横条纹，为什么看到的图像会交替变化？我们用两组相互抑制的神经元模拟这种竞争，比较神经适应和突触抑郁两种机制，再用已发表的人体实验检验预测。
 
+![两组神经元的活动与神经适应随时间变化](results/m1_model_reproduction/figures/主导活动与神经适应.png)
+
+上图中，蓝线高于橙线时 A 主导，反过来时 B 主导。下图显示，在 A 持续活跃的这段时间里，A 的适应逐渐积累，削弱了自身的反应。两侧的外部刺激一直保持不变。
+
 当人只看见图像 A 时，实验者暂时撤去另一幅图像 B，再重新呈现 B。**撤去 B 越久，恢复后 A 还能独占视野的时间就越短。** 两个模型都能预测这一趋势，但在长时间撤去 B 后，都低估了 A 剩余的独占时长。我们分别检验了输入的恢复速度、模型怎样判断独占结束，以及改变基线周期会不会影响这个结论。[期末研究报告](docs/期末研究报告.md)
 
 ## 第一次打开项目
@@ -44,6 +48,7 @@
 │   ├── dominance.py    找到切换时刻，计算主导时长和周期
 │   └── dynamics.py     判断持续交替、单侧占优等状态
 ├── plotting/         各实验的绘图程序和公共样式
+├── tests/            复核代码、文档链接和实验数据的小测试
 └── results/          按实验保存结果，每项下有 data/ 表格、figures/ 图片和 JSON 记录
 ```
 
@@ -51,7 +56,7 @@
 
 1. [M1 实验程序](experiments/m1_model_reproduction.py)从 [m1.json](configs/m1.json) 的 `examples` 读取五个输入强度，依次给 A、B 两侧施加等强刺激。
 2. [仿真程序](experiments/simulation.py)调用[神经适应模型](rivalry/models/adaptation.py)，计算两侧的活动和适应程度，判断每组输入产生的状态。
-3. M1 把每个采样时刻的数值存入[轨迹表](results/m1_model_reproduction/data/example_trajectories.csv)，把各条件的状态和周期存入[汇总表](results/m1_model_reproduction/data/examples.csv)。[绘图程序](plotting/m1.py)读取这两张表，画出五组曲线。
+3. M1 把每个采样时刻的数值存入[轨迹表](results/m1_model_reproduction/data/example_trajectories.csv)，把各条件的状态和周期存入[汇总表](results/m1_model_reproduction/data/examples.csv)。[绘图程序](plotting/m1.py)用这两张表画出曲线，并根据[切换时刻表](results/m1_model_reproduction/data/example_switches.csv)在交替的轨迹上标出竖虚线。
 
 其他实验会用到哪些已有结果、改完后需要重跑哪些步骤，见[复现指南中的依赖表](docs/代码使用与复现指南.md#修改上游数据后怎样重算)。
 
@@ -79,4 +84,6 @@ python3 -m venv .venv
 
 ## 一起修改
 
-从小组当前使用的分支建立自己的工作分支，试算文件写到 `results/review/`。提交合并请求时，写明改了什么、复核了哪个条件。如果改动影响报告中的结论，一起更新对应的图表和文字。
+从最新的 `main` 建立自己的工作分支，试算文件写到 `results/review/`。提交合并请求时，写明改了什么、复核了哪个条件。如果改动影响报告中的结论，一起更新对应的图表和文字。
+
+[自动检查](https://github.com/123tan-ww/binocular-rivalry-project/actions/workflows/checks.yml)会在推送代码或向 `main` 提交合并请求时运行。也可以在本地按[复现指南](docs/代码使用与复现指南.md#提交前快速检查)做同样的检查。
