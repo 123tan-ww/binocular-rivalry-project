@@ -1,0 +1,11 @@
+{
+  "baseline_source": "results/m4_model_comparison/data/matched_period_relative_bias.csv",
+  "contrast_reference": "Cao et al. (2021), Fig. 3b left, doi:10.7554/eLife.61581",
+  "human_reference_coordinates": "data/psychophysics_reference.csv",
+  "assumed_input_step_per_contrast_halving": [
+    0.0025,
+    0.005,
+    0.01
+  ],
+  "contrast_conditions": 30
+}

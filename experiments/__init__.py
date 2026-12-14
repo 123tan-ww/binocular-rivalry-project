@@ -1,1 +1,1 @@
-"""Executable course experiments M2 through M5."""
+"""双眼竞争课程项目的 M1 至 M5 及人体实验对照。"""
