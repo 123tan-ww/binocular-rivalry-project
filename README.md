@@ -2,36 +2,40 @@
 
 南京大学《神经科学导论》课程项目
 
-当左眼持续看竖条纹、右眼持续看横条纹时，人有时只看清其中一种，随后又看清另一种。我们用两组相互抑制的神经元分别代表两幅图，研究**为什么同样的刺激会引起交替，以及改变一侧刺激后，模型能解释人的哪些反应**。
+左眼持续看竖条纹，右眼持续看横条纹，为什么看到的图像会交替变化？我们用两组相互抑制的神经元模拟这种竞争，比较神经适应和突触抑郁两种机制，再用已发表的人体实验检验预测。
 
-**第一次接手，先读[期末研究报告](docs/期末研究报告.md)。** 只看报告、图和数据都可以直接在 GitHub 完成。要从表里核对一个数字，可以跟着[组内交接](docs/00_组内交接.md)做一遍。
+当人只看见图像 A 时，实验者暂时撤去另一幅图像 B，再重新呈现 B。**撤去 B 越久，恢复后 A 还能独占视野的时间就越短。** 两个模型都能预测这一趋势，但在长时间撤去 B 后，都低估了 A 剩余的独占时长。我们分别检验了输入的恢复速度、模型怎样判断独占结束，以及改变基线周期会不会影响这个结论。[期末研究报告](docs/期末研究报告.md)
 
-## 小组做了什么
+## 第一次打开项目
 
-1. **复现持续刺激下的竞争。** 给两侧同样的输入，观察它们轮流主导还是长期停在一侧。分别关闭适应或互抑，检查换手前哪一侧先发生明显变化。在单独的噪声实验中，记录随机波动怎样改变每次主导时长。
-2. **比较两种机制。** 神经适应会逐渐削弱活跃群体自身的反应，突触抑郁会逐渐削弱它对另一侧发出的抑制。让两种模型原本每 300 个模型单位都交替一轮，再把一侧输入增强 1.5%、另一侧减弱 1.5%。神经适应模型仍会换手，突触抑郁模型停在一侧。改变基线周期后，这个区别也会改变。
-3. **用人的感知报告检验模型。** A 刚独占时撤去 B，一段时间后恢复 B，测 A 还能独占多久。撤去平时一次独占时长的 33% 后，两模型分别预测还剩 57.1% 和 50.5%，人体反相闪烁条件为 56.0%。撤去 66% 后，模型只剩 1.5% 和 13.2%，人体仍有 43.8%。这些数字按独占规则重算，基线完整周期为 300。**长撤去后模型预测 A 过早失去独占，是本项目的主要结论。** 已分别检验过输入恢复速度和独占判据。撤去实验中加入噪声列在研究展望里。[两项检验和逐条件数据](docs/06_后续实验结果.md)
-
-## 找代码、文档和结果
-
-| 想做的事 | 从这里开始 |
+| 你想做什么 | 建议从哪里开始 |
 | --- | --- |
-| 了解文献说了什么，查原文的方程和图号 | [文献研读与原文链接](docs/01_文献研读.md) |
-| 弄懂活动、适应、突触资源和模型时间 | [模型与参数](docs/03_模型与参数.md) · [两套模型和公共积分代码](rivalry/) |
-| 查某个模块该运行哪个文件、读取哪些数据 | [实验任务与步骤](docs/02_实验任务与步骤.md) · [M1 程序](run_m1.py) · [其他实验程序](experiments/) |
-| 找到报告数字对应的图、CSV 列和单位 | [结果索引](results/README.md) · [M1 结果](docs/05_M1复现结果.md) · [M2–M5 与人体实验对照](docs/06_后续实验结果.md) |
-| 核对数值设置或复现验收条件 | [M1 扫描参数](configs/m1.json) · [人体图上估读坐标](configs/psychophysics_reference.csv) · [M1 复现协议](docs/04_M1复现协议.md) |
+| 看懂两组神经元如何轮流占优 | [项目介绍](docs/项目介绍.md)里有一轮交替的活动与适应曲线 |
+| 看某个实验怎样做、哪一行代码可以改 | 从下面的实验表进入对应章节，每章末尾都有“复核与修改” |
+| 核对报告中的数字 | [查数示例](docs/代码使用与复现指南.md#从报告中的一个数字查回原始结果) · [结果索引](results/README.md) |
+| 查方程、参数来源或原论文图号 | [模型原理与数学公式](docs/模型原理与数学公式.md) · [文献综述](docs/文献综述.md) |
+
+## 按研究问题找实验
+
+| 研究问题 | 实验和结果 | 程序 |
+| --- | --- | --- |
+| 输入增强时，模型何时交替、何时停在一侧？ | [M1 经典模型复现](docs/实验设计与结果/M1_经典竞争模型复现.md) | [复现周期曲线](experiments/m1_model_reproduction.py) |
+| 切换前哪一侧先明显变化？ | [M2 切换机制](docs/实验设计与结果/M2_感知切换的动力学机制.md) | [轨迹、消融与状态图](experiments/m2_switching_mechanisms.py) |
+| 每次主导的时间为什么长短不一？ | [M3 噪声与适应](docs/实验设计与结果/M3_随机噪声与主导时长.md) | [加噪与统计](experiments/m3_noise_and_adaptation.py) |
+| 切换速度相同的两个模型怎样响应输入失衡？ | [M4 模型比较](docs/实验设计与结果/M4_两种竞争模型的比较.md) | [匹配周期和偏置对照](experiments/m4_model_comparison.py) |
+| 双侧刺激一起增强时，切换会变快吗？ | [M5 Levelt 第四命题](docs/实验设计与结果/M5_刺激强度与Levelt法则.md) | [计算切换率](experiments/m5_levelt_laws.py) |
+| 模型能否解释人的主导时长？ | [拓展 人体实验对照](docs/实验设计与结果/拓展_模型与人体实验的比较.md) | [单侧减弱](experiments/unilateral_contrast.py) · [撤去](experiments/stimulus_withdrawal.py) · [恢复速度](experiments/input_recovery.py) · [独占判据](experiments/dominance_criterion.py) |
 
 ## 运行 M1
 
-在包含 `run_m1.py` 的仓库根目录打开终端。已有结果使用 Python 3.13.9、NumPy 2.3.4、SciPy 1.17.1 和 Matplotlib 3.10.8。下面先建独立环境，再运行五个代表输入和初态对照。
+已有图表和数据可直接阅读。准备改代码时，在含有 `requirements.txt` 的仓库根目录创建环境，先试跑五个代表输入。项目复现使用 Python 3.13.9，[运行记录](results/m1_model_reproduction/run_metadata.json)列出了依赖版本。
 
 **Windows PowerShell**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe run_m1.py --stage smoke --out results/review/m1_smoke
+.\.venv\Scripts\python.exe -m experiments.m1_model_reproduction --stage smoke --out results/review/m1_smoke
 ```
 
 **macOS 或 Linux**
@@ -39,13 +43,11 @@ python -m venv .venv
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python run_m1.py --stage smoke --out results/review/m1_smoke
+.venv/bin/python -m experiments.m1_model_reproduction --stage smoke --out results/review/m1_smoke
 ```
 
-打开新生成的 `results/review/m1_smoke/five_trajectories.png`，从上到下应看到两侧都低、轮流主导、一侧持续占优、再次轮流主导、两侧都高。`smoke_checks.json` 中 `pass` 为 `true` 表示这次初检通过。复跑 M1 全部扫描的命令和验收标准见 [M1 复现协议](docs/04_M1复现协议.md)。
+打开 `results/review/m1_smoke/smoke_checks.json`，确认 `pass` 为 `true`。再看同一目录下的 `figures/five_trajectories.png`，与[参考图](results/m1_model_reproduction/figures/five_trajectories.png)对照。其余实验的命令、输入文件和修改示例见[代码使用与复现指南](docs/代码使用与复现指南.md)。
 
-## 接着完善项目
+## 一起修改
 
-- **复核一个结论。** 先在[结果索引](results/README.md)找到对应 CSV，再按[实验任务与步骤](docs/02_实验任务与步骤.md)运行该模块。后续命令中的 `python` 使用刚才的虚拟环境解释器。仿真用到的配置、原图估读坐标和已完成的上游结果都在仓库内，原论文可从文献页打开。
-- **改一张报告图。** 两张解释模型周期和刺激撤去的中文图由已有 CSV 绘制。运行 `python -m experiments.report_figures --out results/review/report_figures`，即可单独导出。重新绘制中文图时，本机需有微软雅黑、思源黑体或黑体等脚本支持的字体。
-- **改代码或参数。** 建一个分支，把试算先写到 `results/review/`。比较新旧结果时同时记录输入、计时起点和归一化分母。`--out` 只指定这次写到哪里，依赖上游的程序仍默认读取仓库中的基线文件。要采用新结果时，把相应的代码、配置、CSV、图和报告文字放到同一项改动里，组员就能从结论追到数据。
+从小组当前使用的分支建立自己的工作分支，试算文件写到 `results/review/`。提交合并请求时，写明改了什么、复核了哪个条件。如果改动影响报告中的结论，一起更新对应的图表和文字。

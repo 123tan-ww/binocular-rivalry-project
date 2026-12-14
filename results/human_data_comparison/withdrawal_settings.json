@@ -1,0 +1,19 @@
+{
+  "baseline_source": "results/m4_model_comparison/data",
+  "withdrawal_reference": "Kang and Blake (2010), Figs. 1, 3A-C, doi:10.3758/APP.72.1.179",
+  "human_reference_coordinates": "data/psychophysics_reference.csv",
+  "withdrawal_conditions": 48,
+  "solver": {
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 1,
+    "sample_step": 0.25
+  },
+  "finer_solver": {
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.5,
+    "sample_step": 0.125
+  },
+  "max_change_in_normalized_withdrawal_latency": 4.229838701519384e-12
+}
