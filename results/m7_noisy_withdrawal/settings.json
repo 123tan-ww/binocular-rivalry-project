@@ -1,0 +1,80 @@
+{
+  "models": {
+    "Adaptation-LC": {
+      "beta": 1.1,
+      "g": 0.5,
+      "k": 0.1,
+      "theta": 0.2,
+      "tau_a": 100.0
+    },
+    "Depression-LC": {
+      "beta": 0.6,
+      "gamma": 0.3,
+      "k": 0.1,
+      "theta": 0.1,
+      "tau_d": 150
+    }
+  },
+  "drives": {
+    "Adaptation-LC": 1.5107543777190817,
+    "Depression-LC": 0.48661963010521686
+  },
+  "target_period": 300,
+  "protocols": {
+    "main": [
+      0.1,
+      0.0
+    ],
+    "fine": [
+      0.05,
+      0.0
+    ],
+    "confirmed": [
+      0.1,
+      0.02
+    ]
+  },
+  "calibration_seeds": [
+    20001,
+    20320
+  ],
+  "test_seeds": [
+    30001,
+    30500
+  ],
+  "sigma_grid": [
+    0.0025,
+    0.005,
+    0.0075,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.08,
+    0.1,
+    0.12
+  ],
+  "target_cv": 0.5,
+  "fractions": [
+    0,
+    0.33,
+    0.66,
+    1
+  ],
+  "tau_noise": 10,
+  "seconds_per_unit": 0.01,
+  "burn": 1200,
+  "onset_window": 3000,
+  "after_restore_window": 1500,
+  "noise": "continuous on both sides, B constant input set to zero during withdrawal",
+  "duration_control": "same seeds, also hold physical gaps at fractions of 1.5 seconds",
+  "onset": "second A crossing after burn, at grid point",
+  "draws": 5000,
+  "bootstrap_seed": 700,
+  "reference": "Kang & Blake 2010, Fig. 3C mean; Fig. 4 CV trend, doi:10.3758/APP.72.1.179",
+  "numpy": "2.3.3"
+}
