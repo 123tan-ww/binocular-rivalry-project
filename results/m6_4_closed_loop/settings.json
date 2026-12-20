@@ -1,0 +1,96 @@
+{
+  "seeds": [
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114,
+    9115,
+    9116,
+    9117,
+    9118,
+    9119,
+    9120,
+    9121,
+    9122,
+    9123,
+    9124
+  ],
+  "focus": [
+    [
+      0.3,
+      0.12,
+      "confirmed"
+    ],
+    [
+      0.5,
+      0.12,
+      "confirmed"
+    ]
+  ],
+  "scales": [
+    -1.0,
+    0.0,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "centers": {
+    "0.3": 0.43176818556107577,
+    "0.5": 0.29469012994717736
+  },
+  "calibration": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112
+  ],
+  "center_source": "M6.3 m61, equal weight per trajectory",
+  "block_seconds": 300,
+  "blocks": 1,
+  "boundary": "project D at fixed S; start at first confirmed switch in observation window",
+  "step": 0.1,
+  "seconds_per_unit": 0.01,
+  "burn_seconds": 20,
+  "tau_noise": 10,
+  "threshold": 0.02,
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5
+  ],
+  "model": {
+    "beta": 1,
+    "theta": 0,
+    "k": 0.1,
+    "tau_a": 200
+  },
+  "drive": 0.6,
+  "bootstrap_seed": 640,
+  "draws": 10000,
+  "numpy": "2.3.3"
+}

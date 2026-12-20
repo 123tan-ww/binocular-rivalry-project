@@ -1,0 +1,107 @@
+{
+  "focus": [
+    [
+      0.3,
+      0.12,
+      "confirmed"
+    ],
+    [
+      0.5,
+      0.12,
+      "confirmed"
+    ]
+  ],
+  "seeds": {
+    "m61": [
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106,
+      7101,
+      7102,
+      7103,
+      7104,
+      7105,
+      7106,
+      7107,
+      7108,
+      7109,
+      7110,
+      7111,
+      7112
+    ],
+    "new": [
+      9101,
+      9102,
+      9103,
+      9104,
+      9105,
+      9106,
+      9107,
+      9108,
+      9109,
+      9110,
+      9111,
+      9112,
+      9113,
+      9114,
+      9115,
+      9116,
+      9117,
+      9118,
+      9119,
+      9120,
+      9121,
+      9122,
+      9123,
+      9124
+    ]
+  },
+  "scales": {
+    "reverse": -1.0,
+    "fixed": 0.0,
+    "half": 0.5,
+    "original": 1.0,
+    "amplified": 1.5
+  },
+  "examples": [
+    0.5,
+    0.12,
+    9101,
+    [
+      1,
+      21
+    ]
+  ],
+  "center": "within seed and condition, all complete original switches",
+  "common": "all five requested differences feasible at fixed S",
+  "bounded": "all switches, project D into [-min(S,2-S), min(S,2-S)]",
+  "units": "seconds for durations, model units for tau and step",
+  "step": 0.1,
+  "seconds_per_unit": 0.01,
+  "burn_seconds": 20,
+  "observation_seconds": 300,
+  "replay_limit_seconds": 15,
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5
+  ],
+  "drive": 0.6,
+  "threshold": 0.02,
+  "tau_noise": 10,
+  "model": {
+    "beta": 1,
+    "theta": 0,
+    "k": 0.1,
+    "tau_a": 200
+  },
+  "statistic": "equal-weight mean of within-seed Pearson correlations",
+  "bootstrap": "paired seed percentile 95%",
+  "draws": 10000,
+  "bootstrap_seed": 630,
+  "numpy": "2.3.3"
+}

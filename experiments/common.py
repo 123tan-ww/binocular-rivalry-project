@@ -14,6 +14,15 @@ RESULT_DIRS = {
     "m3": "m3_noise_and_adaptation",
     "m4": "m4_model_comparison",
     "m5": "m5_levelt_laws",
+    "m6": "m6_serial_correlation",
+    "m6_1": "m6_1_adaptation_components",
+    "m6_2": "m6_2_switch_prediction",
+    "m6_3": "m6_3_adaptation_scaling",
+    "m6_4": "m6_4_closed_loop",
+    "m6_5": "m6_5_persistence",
+    "m6_6": "m6_6_center_sensitivity",
+    "m7": "m7_noisy_withdrawal",
+    "m8": "m8_mixed_feedback",
     "psychophysics": "human_data_comparison",
 }
 
