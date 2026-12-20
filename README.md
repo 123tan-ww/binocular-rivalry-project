@@ -2,6 +2,8 @@
 
 南京大学《神经科学导论》课程项目
 
+**[打开双眼竞争实验室](demo/index.html)**　下载完整仓库后，双击 `demo/index.html` 即可离线调参、播放和导出轨迹。课堂演示顺序见[演示指南](docs/课堂演示.md)。
+
 左眼持续看竖条纹，右眼持续看横条纹，为什么看到的图像会交替变化？我们用两组相互抑制的神经元模拟这种竞争，比较神经适应和突触抑郁两种机制，再用已发表的人体实验检验预测。
 
 ![两组神经元的活动与神经适应随时间变化](results/m1_model_reproduction/figures/主导活动与神经适应.png)
@@ -29,11 +31,21 @@
 | 每次主导的时间为什么长短不一？ | [M3 噪声与适应](docs/实验设计与结果/M3_随机噪声与主导时长.md) | [加噪与统计](experiments/m3_noise_and_adaptation.py) |
 | 切换速度相同的两个模型怎样响应输入失衡？ | [M4 模型比较](docs/实验设计与结果/M4_两种竞争模型的比较.md) | [匹配周期和偏置对照](experiments/m4_model_comparison.py) |
 | 双侧刺激一起增强时，切换会变快吗？ | [M5 Levelt 第四命题](docs/实验设计与结果/M5_刺激强度与Levelt法则.md) | [计算切换率](experiments/m5_levelt_laws.py) |
+| 一段主导得久，下一段也倾向于更久吗？ | [M6 主导时长的序列相关性](docs/实验设计与结果/M6_主导时长的序列相关性.md) | [滞后相关、置换检验和时间常数对照](experiments/m6_serial_correlation.py) |
+| 为什么相邻主导时长会正相关？ | [M6 原理与代码详解](docs/M6_原理与代码详解.md) | [切换时的适应状态回放](experiments/m6_switch_replay.py) |
+| 交接时，适应差值和总量哪一项更重要？ | [M6.1 适应差值与总量的分离干预](docs/实验设计与结果/M6.1_适应差值与总量的分离干预.md) | [四组回放和等幅扰动](experiments/m6_1_adaptation_components.py) |
+| 知道交接状态后，上一段时长还能提高预测准确度吗？ | [M6.2 交接状态与下一段时长预测](docs/实验设计与结果/M6.2_交接状态与下一段时长预测.md) | [按种子划分训练与测试](experiments/m6_2_switch_prediction.py) |
+| 反转适应差值的偏差，能让正相关转负吗？ | [M6.3 适应差值的剂量响应与反向干预](docs/实验设计与结果/M6.3_适应差值的剂量响应与反向干预.md) | [五档缩放与配对回放](experiments/m6_3_adaptation_scaling.py) |
+| 每次交接都干预，负相关还能保持吗？ | [M6.4 持续干预下的主导时长序列](docs/实验设计与结果/M6.4_持续干预下的主导时长序列.md) | [闭环干预、逐段时长与五档对照](experiments/m6_4_closed_loop.py) |
+| 运行 20 分钟后，关联还在吗？ | [M6.5 长时稳定性与滞后相关](docs/实验设计与结果/M6.5_长时稳定性与滞后相关.md) | [四个时间窗和滞后 1～5 段对照](experiments/m6_5_persistence.py) |
+| 参考差值偏高或偏低会改变结论吗？ | [M6.6 参考差值的标定敏感性](docs/实验设计与结果/M6.6_参考差值的标定敏感性.md) | [中心偏移与边界检查](experiments/m6_6_center_sensitivity.py) |
+| 噪声能否缩小长撤去后的预测偏差？ | [M7 含噪声的刺激撤去实验](docs/实验设计与结果/M7_含噪声的刺激撤去实验.md) | [基线标定、独立验证、等时对照和变异系数](experiments/m7_noisy_withdrawal.py) |
+| 两种慢反馈同时存在，预测会改善吗？ | [M8 神经适应与突触抑郁共存](docs/实验设计与结果/M8_神经适应与突触抑郁共存.md) | [四组比较和留出检验](experiments/m8_mixed_feedback.py) |
 | 模型能否解释人的主导时长？ | [拓展 人体实验对照](docs/实验设计与结果/拓展_模型与人体实验的比较.md) | [单侧减弱](experiments/unilateral_contrast.py) · [撤去](experiments/stimulus_withdrawal.py) · [恢复速度](experiments/input_recovery.py) · [独占判据](experiments/dominance_criterion.py) |
 
 ## 项目框架
 
-改实验条件，先看 `experiments/` 里的对应脚本。改两种模型的方程，找 `rivalry/models/`。如果只想调整图的文字、配色或布局，直接看 `plotting/`。
+改实验条件，先看 `experiments/` 里的对应脚本。改模型方程，找 `rivalry/models/`。如果只想调整图的文字、配色或布局，直接看 `plotting/`。
 
 ```text
 仓库根目录
@@ -83,6 +95,8 @@ python3 -m venv .venv
 打开 `results/review/m1_smoke/smoke_checks.json`，确认 `pass` 为 `true`。再看同一目录下的 `figures/five_trajectories.png`，与[参考图](results/m1_model_reproduction/figures/five_trajectories.png)对照。其余实验的命令、输入文件和修改示例见[代码使用与复现指南](docs/代码使用与复现指南.md)。
 
 ## 一起修改
+
+后续问题、候选实验和展示方案见[可选扩展](docs/可选扩展.md)。
 
 从最新的 `main` 建立自己的工作分支，试算文件写到 `results/review/`。提交合并请求时，写明改了什么、复核了哪个条件。如果改动影响报告中的结论，一起更新对应的图表和文字。
 
