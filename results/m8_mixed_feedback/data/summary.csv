@@ -1,0 +1,13 @@
+model,task,step,expected,observed,mae_pp,shared_n,shared_mae_pp
+adaptation,contrast,0.0025,8,8,60.279635193675404,6,47.202690994567526
+adaptation,contrast,0.005,8,4,,2,19.164945179028614
+adaptation,contrast,0.01,8,2,,0,
+adaptation,withdrawal,,3,3,34.110059197151344,,
+depression,contrast,0.0025,8,6,,6,36.56790081277277
+depression,contrast,0.005,8,2,,2,12.504215010391572
+depression,contrast,0.01,8,0,,0,
+depression,withdrawal,,3,3,31.894696629823716,,
+mixed,contrast,0.0025,8,8,74.13478852334487,6,55.6485154942551
+mixed,contrast,0.005,8,8,67.61946403141798,2,22.772979578944636
+mixed,contrast,0.01,8,6,,0,
+mixed,withdrawal,,3,3,21.388109555235214,,

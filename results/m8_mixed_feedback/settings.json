@@ -1,0 +1,77 @@
+{
+  "parameters": {
+    "inhibition": {
+      "beta": 0.6,
+      "g": 0.0,
+      "gamma": 0.0,
+      "k": 0.1,
+      "theta": 0.2,
+      "tau_a": 100.0,
+      "tau_d": 150.0
+    },
+    "adaptation": {
+      "beta": 0.6,
+      "g": 0.1,
+      "gamma": 0.0,
+      "k": 0.1,
+      "theta": 0.2,
+      "tau_a": 100.0,
+      "tau_d": 150.0
+    },
+    "depression": {
+      "beta": 0.6,
+      "g": 0.0,
+      "gamma": 0.15,
+      "k": 0.1,
+      "theta": 0.2,
+      "tau_a": 100.0,
+      "tau_d": 150.0
+    },
+    "mixed": {
+      "beta": 0.6,
+      "g": 0.1,
+      "gamma": 0.15,
+      "k": 0.1,
+      "theta": 0.2,
+      "tau_a": 100.0,
+      "tau_d": 150.0
+    }
+  },
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "seconds_per_unit": 0.01,
+  "target": 300.0,
+  "drives": [
+    0.55,
+    0.56,
+    0.57
+  ],
+  "grid_steps": [
+    0.4,
+    0.2
+  ],
+  "contrast_steps": [
+    0.0025,
+    0.005,
+    0.01
+  ],
+  "gaps": [
+    0,
+    0.33,
+    0.66,
+    1
+  ],
+  "solver": {
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 1,
+    "sample_step": 0.25
+  },
+  "numpy": "2.3.3"
+}

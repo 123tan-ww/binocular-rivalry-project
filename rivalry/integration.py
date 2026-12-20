@@ -37,11 +37,11 @@ class Trajectory:
         return self.state[:, 2:]
 
 
-def integrate(rates, params, inputs, initial_state, duration, options=SolverOptions()):
+def integrate(rates, params, inputs, initial_state, duration, options=SolverOptions(), *, dimension=4):
     """inputs 为两侧的常量输入，或按时间返回两侧输入的函数。"""
     state = np.asarray(initial_state, dtype=float)
-    if state.shape != (4,) or not np.all(np.isfinite(state) & (state >= 0) & (state <= 1)):
-        raise ValueError("Expected four initial state values in [0, 1]")
+    if state.shape != (dimension,) or not np.all(np.isfinite(state) & (state >= 0) & (state <= 1)):
+        raise ValueError(f"Expected {dimension} initial state values in [0, 1]")
     if not np.isfinite(duration) or duration <= 0:
         raise ValueError("Duration must be finite and positive")
 

@@ -1,0 +1,5 @@
+model,drive,varied,g,gamma,duration,state,period,dom_a,dom_b,winner
+inhibition,0.56,0.56,0.0,0.0,7500,WTA,,,,1
+adaptation,0.56,0.56,0.1,0.0,7500,WTA,,,,1
+depression,0.56,0.56,0.0,0.15,7500,WTA,,,,1
+mixed,0.56,0.56,0.1,0.15,7500,OSC,362.7764020976929,181.3882010488243,181.3882010488613,
