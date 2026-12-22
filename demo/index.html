@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双眼竞争 · 神经动力学实验室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <strong class="brand"><svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke-width="4"><circle cx="15" cy="16" r="12" stroke="#3065df"/><circle cx="27" cy="16" r="12" stroke="#e36c3a"/></svg>双眼竞争实验室</strong>
+  <nav aria-label="页面"><button data-page="lab" class="on">交互实验</button><button data-page="gallery">实验图册</button><button data-page="guide">模型说明</button></nav>
+  <span class="course">神经科学导论　/　计算模拟</span>
+</div></header>
+<main class="wrap">
+<section id="lab">
+<div class="title"><div><h1>双眼竞争模拟</h1><p>调节刺激与反馈，观察主导权交替。</p></div>
+<div class="line exports"><button id="png">保存曲线图</button><button id="save"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出 CSV</button></div></div>
+<div class="cases" aria-label="预设实验">
+<button data-case="normal">等强刺激</button><button data-case="off">关闭适应</button><button data-case="bias">输入偏置</button><button data-case="noise">随机噪声</button><button data-case="gap">临时撤去 B</button><button data-case="mixed">M8 双反馈</button></div>
+<div class="layout">
+<aside class="box">
+<div class="line"><h2>模型参数</h2><button class="link" id="reset">↺ 重置</button></div>
+<div id="sliders"></div>
+<div class="line seed"><span id="seed"></span><button class="link" id="shuffle">更换噪声</button></div>
+</aside>
+<article class="box">
+<div class="line"><h2>活动轨迹</h2><span class="badge" id="status" aria-live="polite"></span>
+<div class="legend"><span><i></i>群体 A</span><span><i></i>群体 B</span></div></div>
+<div class="metrics">
+<div>完整周期均值<strong id="period"></strong></div><div>切换次数<strong id="count"></strong></div><div>A 明显领先<strong id="share"></strong></div>
+</div>
+<div class="line small"><b>神经活动 u</b><span id="values"></span></div>
+<div id="plot" class="plot"><canvas aria-label="神经活动、主导段和慢变量随时间变化。可拖动下方时间滑块查看数值。"></canvas>
+<div id="cursor"></div><div id="bands">主导段</div><div id="slow"><select aria-label="选择慢变量" id="var"><option value="2">适应量 a</option><option value="4">突触资源 d</option></select><span id="slowValues"></span></div></div>
+<div class="controls"><button id="play">▶ 播放</button><input id="time" type="range" aria-label="回放时间" min="0" max="18000" step="1" value="6000"><output id="clock"></output><select id="speed" aria-label="播放速度"><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div id="tip"></div>
+</article></div>
+</section>
+<section id="gallery" hidden><h1>实验图册</h1><p>这里展示仓库中已完成的实验。交互实验中的滑块不会更改这些结果。</p>
+<div class="atlas"><div class="box" id="list"></div><article class="box"><h2 id="caption"></h2><p id="question"></p><div class="cases" id="views"></div><a id="full" target="_blank" rel="noopener"><img id="figure" alt=""></a><p>点击图片查看原图</p></article></div></section>
+<section id="guide" hidden><h1>模型说明</h1>
+<article class="box guide">
+<h2>为什么两侧一直受到刺激，主导权还会换手？</h2>
+<p>A 和 B 代表两组彼此抑制的神经群体。活动高的一方会压低对方的活动。持续活跃也会积累适应，让自己更难保持优势，或消耗突触资源，让对手更容易恢复。活动曲线交替升高时，图中的主导段会变色。这里模拟的是神经活动，不能直接测量你的知觉。</p>
+<h2>建议演示顺序</h2>
+<ol><li>从等强刺激开始。播放轨迹，看蓝线升高后，蓝色适应量如何逐渐追上。</li><li>关闭适应，看交替是否停止。回到等强刺激，降低 B 的输入，观察 A 领先的时间。</li><li>打开随机噪声，点“更换噪声”比较不同轨迹。临时撤去 B 时，阴影区内仅 B 的恒定驱动归零。</li><li>增加资源消耗 γ，将慢变量切换至突触资源 d。资源越少，发向对侧的抑制越弱。</li></ol>
+<h2>从方程读滑块</h2>
+<p class="formula">τᵤ duᵢ/dt = S(Iᵢ + ξᵢ − β uⱼ dⱼ − g aᵢ) − uᵢ<br>τₐ daᵢ/dt = uᵢ − aᵢ<br>τᵈ ddᵢ/dt = 1 − dᵢ − γ uᵢ dᵢ</p>
+<p>S(x) = 1 / (1 + exp((0.2 − x) / 0.1))。活动、适应与资源的时间常数分别为 0.01、1、1.5 秒。OU 噪声的相关时间为 0.1 秒。γ 为 0 时资源始终为 1。g 为 0 时仍可观察适应变量，但它不再影响活动。</p>
+<h2>怎么读数字</h2>
+<p>以 1 毫秒步长同步欧拉更新，先预运行 15 秒，再显示 18 秒。另一侧领先超过 0.02 才确认交接，标签沿用上一次主导侧。差异过小时用灰色标出。相隔两次交接的时间差取均值为完整周期，少于三次交接时留空。A 明显领先的比例按活动差大于 0.02 的时间统计。所有指标都基于完整窗口，播放只移动读数位置。</p>
+<p>导出的每行是一个时间点，含状态、主导侧、输入、噪声和参数。网页使用固定的演示参数与独立随机数生成器。正式实验的步长、种子和统计口径见各模块文档。</p></article></section>
+</main>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from experiments.common import RESULT_DIRS, results_dir
 from experiments import m3_noise_and_adaptation, m4_model_comparison, m5_levelt_laws
-from . import human_comparison, m1, m2, report_figures
+from . import human_comparison, m1, m2, m6, m6_1, m6_2, m6_3, m6_continuous, m7, m8, report_figures
 
 
 def main():
@@ -18,6 +18,15 @@ def main():
         "m3": m3_noise_and_adaptation.redraw_figures,
         "m4": m4_model_comparison.redraw_figures,
         "m5": m5_levelt_laws.redraw_figures,
+        "m6": m6.redraw_figures,
+        "m6_1": m6_1.redraw_figures,
+        "m6_2": m6_2.redraw_figures,
+        "m6_3": m6_3.redraw_figures,
+        "m6_4": m6_continuous.redraw_closed,
+        "m6_5": m6_continuous.redraw_persistence,
+        "m6_6": m6_continuous.redraw_centers,
+        "m7": m7.redraw_figures,
+        "m8": m8.redraw_figures,
         "psychophysics": human_comparison.redraw_figures,
     }
     for key, draw in drawers.items():

@@ -1,0 +1,129 @@
+{
+  "focus": [
+    [
+      0.3,
+      0.12,
+      "confirmed"
+    ],
+    [
+      0.5,
+      0.12,
+      "confirmed"
+    ]
+  ],
+  "train": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112
+  ],
+  "test": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117,
+    8118,
+    8119,
+    8120,
+    8121,
+    8122,
+    8123,
+    8124
+  ],
+  "features": {
+    "mean": [],
+    "prev": [
+      "prev_s"
+    ],
+    "s": [
+      "s"
+    ],
+    "d": [
+      "d"
+    ],
+    "d_prev": [
+      "d",
+      "prev_s"
+    ],
+    "activity": [
+      "d",
+      "s",
+      "u_old",
+      "u_new"
+    ],
+    "state": [
+      "d",
+      "s",
+      "u_old",
+      "u_new",
+      "noise_old",
+      "noise_new"
+    ],
+    "state_prev": [
+      "d",
+      "s",
+      "u_old",
+      "u_new",
+      "noise_old",
+      "noise_new",
+      "prev_s"
+    ]
+  },
+  "degrees": [
+    1,
+    2
+  ],
+  "target": "OLS remaining seconds at first confirmed grid point; nonnegative + elapsed_s",
+  "scoring": "mean of per-seed RMSE and MAE, seconds",
+  "contrast": "paired RMSE decrease, milliseconds",
+  "bootstrap": "paired test seeds, percentile 95%, fixed fits",
+  "draws": 10000,
+  "bootstrap_seed": 620,
+  "step": 0.1,
+  "seconds_per_unit": 0.01,
+  "burn_seconds": 20,
+  "observation_seconds": 300,
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5
+  ],
+  "drive": 0.6,
+  "threshold": 0.02,
+  "tau_noise": 10,
+  "model": {
+    "beta": 1,
+    "theta": 0,
+    "k": 0.1,
+    "tau_a": 200
+  },
+  "numpy": "2.3.3"
+}

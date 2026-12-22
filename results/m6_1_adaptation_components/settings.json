@@ -1,0 +1,86 @@
+{
+  "focus": [
+    [
+      0.3,
+      0.12,
+      "confirmed"
+    ],
+    [
+      0.5,
+      0.12,
+      "confirmed"
+    ]
+  ],
+  "m3_seeds": [
+    [
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106
+    ],
+    [
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106
+    ]
+  ],
+  "new_seeds": [
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112
+  ],
+  "arms": [
+    "original",
+    "fix_d",
+    "fix_s",
+    "fix_both"
+  ],
+  "probes": [
+    "d_minus",
+    "d_plus",
+    "s_minus",
+    "s_plus"
+  ],
+  "epsilon": 0.01,
+  "reference": "within seed and condition, at switch",
+  "units": "seconds for durations, model units for tau and step",
+  "step": 0.1,
+  "seconds_per_unit": 0.01,
+  "burn_seconds": 20,
+  "observation_seconds": 300,
+  "replay_limit_seconds": 15,
+  "initial": [
+    0.6,
+    0.4,
+    0.5,
+    0.5
+  ],
+  "drive": 0.6,
+  "threshold": 0.02,
+  "tau_noise": 10,
+  "model": {
+    "beta": 1,
+    "theta": 0,
+    "k": 0.1,
+    "tau_a": 200
+  },
+  "statistic": "equal-weight mean of within-seed Pearson correlations",
+  "bootstrap": "paired seed percentile 95%",
+  "bootstrap_seed": 612,
+  "draws": 10000,
+  "numpy": "2.3.3"
+}
