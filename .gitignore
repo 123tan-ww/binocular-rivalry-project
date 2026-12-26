@@ -7,3 +7,8 @@ __pycache__/
 /paper/*.pdf
 .DS_Store
 Thumbs.db
+
+# 三维演示导出的视频单独分发
+*.mp4
+*.webm
+*.mov
