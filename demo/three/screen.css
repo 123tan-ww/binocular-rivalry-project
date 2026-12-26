@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#283e55;--ink:#ecf5ff;--light:#91b2cf;--a:#6ccaff}
+body{margin:0 auto;color:var(--ink);background:#040b16;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;max-width:1920px;padding:0 3vw 22px}
+[hidden]{display:none!important}
+header,nav,#bar,.buttons,label span,#chapters{display:flex;align-items:center}
+header{gap:24px;min-height:78px}
+a{color:var(--light);text-decoration:none}
+a:hover{color:white}
+h1{margin:0;font-size:21px;font-weight:600;letter-spacing:.05em}
+small{color:#4c749b;padding:0 6px}
+nav{margin-left:auto;gap:6px}
+button,select{font:inherit;color:var(--ink);background:#102136;border:1px solid #263d54;padding:8px 15px;border-radius:8px;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{background:#183452;border-color:#6495c1}
+button:disabled{color:#647a92;background:#0a1929;cursor:default}
+button.on,#play{background:#88d7ff;border-color:#88d7ff;color:#07182a;font-weight:600}
+main{display:flex;align-items:flex-start;gap:18px;max-width:min(100%,calc((100vh - 252px)*16/9));margin:auto}
+main.manual{max-width:min(100%,calc((100vh - 202px)*16/9 + 320px))}
+#player,aside{background:#091627;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#player{min-width:0;flex:1;position:relative}
+#screen{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#screen:active{cursor:grabbing}
+#player:fullscreen{display:grid;place-items:center;background:#030812;border:0;border-radius:0}
+#player:fullscreen #screen{width:min(100vw,177.77778vh)}
+#player:fullscreen #bar{position:absolute;bottom:0;left:0;right:0;background:#05101cef;transition:opacity .25s}
+#player:fullscreen.hide #bar{opacity:0;pointer-events:none}
+#player:fullscreen.hide #screen{cursor:none}
+#failure{position:absolute;inset:0;background:#0d1c30;padding:10%}
+#bar{gap:12px;padding:12px 17px}
+#bar button,#bar select{font-size:14px;padding:6px 12px}
+#play{width:86px}
+input{accent-color:var(--a);min-width:20px;cursor:pointer}
+#seek{flex:1}
+#time{white-space:nowrap;color:#b8d2ef;font-variant-numeric:tabular-nums}
+#chapters{margin:14px auto;max-width:min(100%,calc((100vh - 252px)*16/9));gap:6px}
+#chapters button{flex:1;padding:10px 5px;font-size:14px;background:none;border-color:transparent;color:#b2c7dc}
+#chapters button:hover{background:#0d2237}
+#chapters button.on{border-color:#32618a;background:#0c2239;color:#96ddff}
+#chapters b{color:#6097bf;font-size:12px;margin-right:6px}
+aside{width:295px;padding:18px;flex-shrink:0}
+h2{font-size:18px;margin:0 0 12px}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+aside button{padding:6px 8px;font-size:14px}
+label{display:block;margin:11px 0;font-size:14px}
+label span,.buttons{justify-content:space-between}
+label output{font-family:Consolas,monospace;color:var(--a)}
+label input{width:100%;margin:6px 0 0}
+#info,footer{font-size:13px;color:var(--light)}
+footer{text-align:center;margin-top:14px}
+#info{margin-bottom:0}
+@media(max-height:780px) and (min-width:981px){
+header{min-height:60px}main,#chapters{max-width:min(100%,max(860px,calc((100vh - 180px)*16/9)))}
+main.manual{max-width:100%}#bar{padding:8px}#chapters{margin:6px auto}aside{padding:12px}
+label{margin:6px 0}#chapters button{font-size:13px}
+}
+@media(max-width:1160px){
+#chapters{overflow-x:auto;justify-content:start}#chapters b{display:none}
+#bar{gap:6px;padding:8px}#bar button,#bar select{font-size:13px;padding:6px}
+header{gap:12px}#play{width:auto}
+}
+@media(max-width:980px){
+main,main.manual,#chapters{max-width:100%}main{display:block}
+aside{width:100%;margin-top:12px}#sliders{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#cases{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap;padding:14px 0}
+h1{font-size:17px}nav button{font-size:14px;padding:6px 10px}nav{margin-left:0}
+}
+@media(max-width:620px){
+#bar{flex-wrap:wrap}#seek{order:-1;flex:0 0 98%}
+#bar button,#bar select,#time{font-size:12px;padding:5px}#time{flex:1}
+#bar #restart{display:none}body{padding:0 8px 12px}header a{font-size:12px}
+#bar #home{display:none}aside{padding:12px}footer{font-size:12px}
+}
