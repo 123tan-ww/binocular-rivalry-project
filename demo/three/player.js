@@ -149,6 +149,6 @@ function startPlayer(){
   el.onwheel=e=>{e.preventDefault();view.zoom=clamp(view.zoom*Math.exp(-e.deltaY*.001),.55,2.1);paint()};
   const talk=location.hash==="#talk";
   change(talk||location.hash==="#film"?"film":"live",false);
-  if(talk)$("speed").value="1.5×";
+  if(talk)$("speed").value="2×";
   new ResizeObserver(resize).observe(el);
 }
